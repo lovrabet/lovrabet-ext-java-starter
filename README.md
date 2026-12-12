@@ -53,7 +53,7 @@ chmod +x install-sdk.sh
 
 3. 常用运维接口：
    - 查看运行版本：`GET /api/ext/admin/apps/<appCode>/status`
-   - 查询历史可回滚版本：`GET /api/ext/admin/apps/<appCode>/releases/history`
+   - 查询历史可回滚版本（含每个版本构建时依赖的 `sdkVersion`）：`GET /api/ext/admin/apps/<appCode>/releases/history`
    - 秒级回滚：`POST /api/ext/admin/apps/<appCode>/rollback?version=v1`
 
 ## 5. 依赖与打包约束

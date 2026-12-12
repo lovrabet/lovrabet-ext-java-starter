@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+.zed/
+bin/
+.DS_Store
+src/test/resources/ext-dev.local.yaml
+ext-dev.local.yaml

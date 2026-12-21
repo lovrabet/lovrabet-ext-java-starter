@@ -52,7 +52,7 @@ chmod +x install-sdk.sh
    ```bash
    SHA256=$(shasum -a 256 target/ext-crm-demo.jar | awk '{print $1}')
 
-   curl -X POST "https://<your-runtime-host>/api/runtime/api/runtime/ext/admin/apps/<appCode>/releases" \
+   curl -X POST "https://<your-runtime-host>/api/runtime/ext/admin/apps/<appCode>/releases" \
      -H "X-User-AK: <your-ak>" \
      -F "file=@target/ext-crm-demo.jar" \
      -F "sha256=$SHA256" \

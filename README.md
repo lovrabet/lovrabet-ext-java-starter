@@ -35,7 +35,7 @@ chmod +x install-sdk.sh
 
 3. 也可不建本地文件，直接通过环境变量 `LOVRABET_EXT_DEV_AK` 或 JVM 参数 `-Dlovrabet.ext.dev.ak=<your-ak>` 注入（最高优先级）。
 
-4. 运行 `src/test/java/com/customer/crm/LocalDevMain.java`，控制台输出 `Registered 3 @Api routes` 后即可通过本地 `http://127.0.0.1:9090/api/ext/v1/apps/<appCode>/_catalog` 调试所有接口。
+4. 运行 `src/test/java/com/customer/crm/LocalDevMain.java`，控制台输出 `Registered 3 @Api routes` 后即可通过本地 `http://127.0.0.1:9090/api/runtime/ext/v1/apps/<appCode>/_catalog` 调试所有接口。
 
 ## 4. 打包与发布到 Runtime
 

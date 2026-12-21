@@ -24,7 +24,7 @@ chmod +x install-sdk.sh
    ```yaml
    appCode: <your-app-code>
    port: 9090
-   remoteRuntimeUrl: https://<your-runtime-host>
+   remoteRuntimeUrl: https://<your-runtime-host>/api/runtime
    ```
 
 2. 复制 `src/test/resources/ext-dev.local.yaml.example` 为 `src/test/resources/ext-dev.local.yaml`（已加入 `.gitignore`，仅存个人 `ak` 或本地临时覆盖项）：
@@ -52,7 +52,7 @@ chmod +x install-sdk.sh
    ```bash
    SHA256=$(shasum -a 256 target/ext-crm-demo.jar | awk '{print $1}')
 
-   curl -X POST "https://<your-runtime-host>/api/runtime/ext/admin/apps/<appCode>/releases" \
+   curl -X POST "https://<your-runtime-host>/api/runtime/api/runtime/ext/admin/apps/<appCode>/releases" \
      -H "X-User-AK: <your-ak>" \
      -F "file=@target/ext-crm-demo.jar" \
      -F "sha256=$SHA256" \

@@ -1,4 +1,3 @@
 appCode: <your-app-code>
 port: 9090
 remoteRuntimeUrl: https://<your-runtime-host>
-ak: "<your-ak>"

@@ -18,16 +18,24 @@ chmod +x install-sdk.sh
 
 ## 3. 本地 IDEA 调试
 
-1. 修改 `src/test/resources/ext-dev.yaml`（请勿将真实 `ak` 提交到远程仓库）：
+配置按以下优先级叠加覆盖（后者覆盖前者）：
+1. `src/test/resources/ext-dev.yaml`（归 Git 管理，存放团队共享配置）：
 
    ```yaml
    appCode: <your-app-code>
    port: 9090
    remoteRuntimeUrl: https://<your-runtime-host>
+   ```
+
+2. 复制 `src/test/resources/ext-dev.local.yaml.example` 为 `src/test/resources/ext-dev.local.yaml`（已加入 `.gitignore`，仅存个人 `ak` 或本地临时覆盖项）：
+
+   ```yaml
    ak: "<your-ak>"
    ```
 
-2. 运行 `src/test/java/com/customer/crm/LocalDevMain.java`，控制台输出 `Registered 3 @Api routes` 后即可通过本地 `http://127.0.0.1:9090/api/ext/v1/apps/<appCode>/_catalog` 调试所有接口。
+3. 也可不建本地文件，直接通过环境变量 `LOVRABET_EXT_DEV_AK` 或 JVM 参数 `-Dlovrabet.ext.dev.ak=<your-ak>` 注入（最高优先级）。
+
+4. 运行 `src/test/java/com/customer/crm/LocalDevMain.java`，控制台输出 `Registered 3 @Api routes` 后即可通过本地 `http://127.0.0.1:9090/api/ext/v1/apps/<appCode>/_catalog` 调试所有接口。
 
 ## 4. 打包与发布到 Runtime
 

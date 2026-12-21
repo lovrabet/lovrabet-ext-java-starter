@@ -1,0 +1,2 @@
+# Copy this file to ext-dev.local.yaml (already in .gitignore) and fill in your personal AK.
+ak: "<your-ak>"

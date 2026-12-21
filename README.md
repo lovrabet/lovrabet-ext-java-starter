@@ -52,7 +52,7 @@ chmod +x install-sdk.sh
    ```bash
    SHA256=$(shasum -a 256 target/ext-crm-demo.jar | awk '{print $1}')
 
-   curl -X POST "https://<your-runtime-host>/api/ext/admin/apps/<appCode>/releases" \
+   curl -X POST "https://<your-runtime-host>/api/runtime/ext/admin/apps/<appCode>/releases" \
      -H "X-User-AK: <your-ak>" \
      -F "file=@target/ext-crm-demo.jar" \
      -F "sha256=$SHA256" \
@@ -60,9 +60,9 @@ chmod +x install-sdk.sh
    ```
 
 3. 常用运维接口：
-   - 查看运行版本：`GET /api/ext/admin/apps/<appCode>/status`
-   - 查询历史可回滚版本（含每个版本构建时依赖的 `sdkVersion`）：`GET /api/ext/admin/apps/<appCode>/releases/history`
-   - 秒级回滚：`POST /api/ext/admin/apps/<appCode>/rollback?version=v1`
+   - 查看运行版本：`GET /api/runtime/ext/admin/apps/<appCode>/status`
+   - 查询历史可回滚版本（含每个版本构建时依赖的 `sdkVersion`）：`GET /api/runtime/ext/admin/apps/<appCode>/releases/history`
+   - 秒级回滚：`POST /api/runtime/ext/admin/apps/<appCode>/rollback?version=v1`
 
 ## 5. 依赖与打包约束
 

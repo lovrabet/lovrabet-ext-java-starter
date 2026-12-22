@@ -4,6 +4,7 @@ import com.customer.crm.CrmDatasets;
 import com.lovrabet.ext.sdk.Api;
 import com.lovrabet.ext.sdk.ApiException;
 import com.lovrabet.ext.sdk.ApiHandler;
+import com.lovrabet.ext.sdk.ApiParam;
 import com.lovrabet.ext.sdk.ApiRequest;
 import com.lovrabet.ext.sdk.ApiResponse;
 import com.lovrabet.ext.sdk.Context;
@@ -14,7 +15,17 @@ import java.util.Map;
 /**
  * Aggregates a customer's profile, contacts, opportunities, and visit records across dbId=10048 tables.
  */
-@Api(path = "/crm/customers/{customerId}/overview", method = "GET")
+@Api(
+        path = "/crm/customers/{customerId}/overview",
+        method = "GET",
+        summary = "查询客户全景详情",
+        description = "聚合客户基本信息、联系人列表、商机列表和拜访记录",
+        tags = {"crm", "customer"},
+        params = {
+                @ApiParam(name = "customerId", in = ApiParam.In.PATH, type = "string",
+                        required = true, description = "客户ID", example = "29")
+        }
+)
 public class CustomerOverviewApi implements ApiHandler {
 
     @Override

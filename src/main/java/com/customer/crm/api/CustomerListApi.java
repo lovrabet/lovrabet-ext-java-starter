@@ -3,6 +3,7 @@ package com.customer.crm.api;
 import com.customer.crm.CrmDatasets;
 import com.lovrabet.ext.sdk.Api;
 import com.lovrabet.ext.sdk.ApiHandler;
+import com.lovrabet.ext.sdk.ApiParam;
 import com.lovrabet.ext.sdk.ApiRequest;
 import com.lovrabet.ext.sdk.ApiResponse;
 import com.lovrabet.ext.sdk.Context;
@@ -13,7 +14,21 @@ import java.util.Map;
 /**
  * Queries CRM customers (dbId=10048) with pagination and echoes current operator principal.
  */
-@Api(path = "/crm/customers", method = "GET")
+@Api(
+        path = "/crm/customers",
+        method = "GET",
+        summary = "分页查询客户列表",
+        description = "按页码、页大小和客户名称分页查询 CRM 客户列表，并返回当前操作人信息",
+        tags = {"crm", "customer"},
+        params = {
+                @ApiParam(name = "currentPage", in = ApiParam.In.QUERY, type = "integer",
+                        defaultValue = "1", description = "当前页码，从 1 开始", example = "1"),
+                @ApiParam(name = "pageSize", in = ApiParam.In.QUERY, type = "integer",
+                        defaultValue = "10", description = "每页条数", example = "10"),
+                @ApiParam(name = "customerName", in = ApiParam.In.QUERY, type = "string",
+                        description = "按客户名称模糊筛选", example = "云兔")
+        }
+)
 public class CustomerListApi implements ApiHandler {
 
     @Override

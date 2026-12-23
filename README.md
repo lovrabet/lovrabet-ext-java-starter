@@ -16,6 +16,8 @@ chmod +x install-sdk.sh
 ./install-sdk.sh ~/Downloads/lovrabet-ext-sdk-bundle.zip
 ```
 
+> 说明：离线包包含 `lovrabet-ext-sdk`（编译期 `provided`）和 `lovrabet-ext-agent`（本地调试 `test`，已内置 `LocalDevServer` / `LocalDevConfig`）。两者请通过 `pom.xml` 中的 `<lovrabet.ext.version>` 保持版本强一致，本地调试启动时会自动校验。
+
 ## 3. 本地 IDEA 调试
 
 配置按以下优先级叠加覆盖（后者覆盖前者）：

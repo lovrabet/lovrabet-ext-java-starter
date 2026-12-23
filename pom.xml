@@ -13,20 +13,21 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lovrabet.ext.version>1.0.0-SNAPSHOT</lovrabet.ext.version>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>com.lovrabet.runtime</groupId>
             <artifactId>lovrabet-ext-sdk</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <version>${lovrabet.ext.version}</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>com.lovrabet.runtime</groupId>
-            <artifactId>lovrabet-ext-sdk-dev</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
+            <artifactId>lovrabet-ext-agent</artifactId>
+            <version>${lovrabet.ext.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
